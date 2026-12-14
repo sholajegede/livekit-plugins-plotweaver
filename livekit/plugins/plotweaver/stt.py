@@ -5,6 +5,7 @@ import dataclasses
 import json
 import time
 from dataclasses import dataclass, field
+from typing import Any
 from urllib.parse import urlencode
 
 import aiohttp
@@ -55,7 +56,7 @@ def _lang(code: str | None) -> LanguageCode | None:
     return LanguageCode(code) if code else None
 
 
-def _speech_data(payload: dict, fallback: LanguageCode | None) -> stt.SpeechData:
+def _speech_data(payload: dict[str, Any], fallback: LanguageCode | None) -> stt.SpeechData:
     detected = payload.get("language") or payload.get("detected_language")
     heard = payload.get("languages") or payload.get("languages_detected") or []
     language = _lang(detected) or fallback or LanguageCode("en")
@@ -405,7 +406,7 @@ class SpeechStream(stt.SpeechStream):
         if covered > 0:
             self._forget_audio(min(covered, len(self._unfinished)))
 
-    def _handle_event(self, event: dict, reconnect: asyncio.Event) -> bool:
+    def _handle_event(self, event: dict[str, Any], reconnect: asyncio.Event) -> bool:
         kind = event.get("event")
         if kind == "speech_started":
             if not self._speaking:
