@@ -3,7 +3,7 @@
 [![PyPI](https://img.shields.io/pypi/v/livekit-plugins-plotweaver)](https://pypi.org/project/livekit-plugins-plotweaver/)
 [![Python](https://img.shields.io/pypi/pyversions/livekit-plugins-plotweaver)](https://pypi.org/project/livekit-plugins-plotweaver/)
 [![CI](https://github.com/sholajegede/livekit-plugins-plotweaver/actions/workflows/ci.yml/badge.svg)](https://github.com/sholajegede/livekit-plugins-plotweaver/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/sholajegede/livekit-plugins-plotweaver/blob/main/LICENSE)
 
 [Plotweaver](https://www.plotweaver.app) speech-to-text and text-to-speech for [LiveKit Agents](https://docs.livekit.io/agents/).
 
@@ -15,15 +15,7 @@ Most speech models treat African languages and code-switching as edge cases. A c
 
 ## How it fits
 
-```mermaid
-flowchart LR
-    U[Caller] -- audio --> R[LiveKit room]
-    R --> S["plotweaver.STT<br/>WebSocket, 16 kHz PCM"]
-    S -- "partial and final transcripts<br/>+ languages heard" --> L[LLM]
-    L -- "reply, one sentence at a time" --> T["plotweaver.TTS<br/>streamed 24 kHz PCM"]
-    T -- audio --> R
-    R --> U
-```
+![How the plugin fits into a LiveKit agent: the caller's audio goes through the LiveKit room to plotweaver.STT, which streams it to Plotweaver's real-time transcription; the LLM's reply goes sentence by sentence to plotweaver.TTS, which streams Plotweaver's speech back to the caller.](https://raw.githubusercontent.com/sholajegede/livekit-plugins-plotweaver/main/docs/architecture.png)
 
 - **STT** streams the caller's audio to Plotweaver's real-time endpoint in 50 ms frames. Plotweaver decides when a sentence ends (a pause of `endpoint_ms`), sends interim text about every 0.4 s, then the final sentence with the language it heard. If the caller mixes Yoruba and English, `source_languages` lists both.
 - **TTS** sends each sentence of the reply as its own request. In the five Nigerian languages the audio streams back as it is generated, with the first audio in about a tenth of a second on STORM Gust. Other African languages come back as one file per sentence. Sending one sentence per request is what Plotweaver recommends for live calls: an interruption then costs only that sentence.
@@ -61,7 +53,7 @@ session = AgentSession(
 
 Tell the LLM to write Yoruba with full tone marks and dotted letters, Igbo with its dotted letters and Hausa with its hooked letters (ɓ, ɗ, ƙ). The voice reads exactly what it is given.
 
-A complete agent is in [`examples/agent.py`](examples/agent.py). [`examples/smoke_test.py`](examples/smoke_test.py) checks your key without LiveKit: it speaks a Yoruba sentence to a WAV file and transcribes it back.
+A complete agent is in [`examples/agent.py`](https://github.com/sholajegede/livekit-plugins-plotweaver/blob/main/examples/agent.py). [`examples/smoke_test.py`](https://github.com/sholajegede/livekit-plugins-plotweaver/blob/main/examples/smoke_test.py) checks your key without LiveKit: it speaks a Yoruba sentence to a WAV file and transcribes it back.
 
 ## STT options
 
@@ -108,7 +100,7 @@ ruff check .
 mypy
 ```
 
-The tests run against a local fake of the Plotweaver API, so they need no key. CI runs the same checks on Python 3.10 to 3.13. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+The tests run against a local fake of the Plotweaver API, so they need no key. CI runs the same checks on Python 3.10 to 3.13. Changes are listed in [CHANGELOG.md](https://github.com/sholajegede/livekit-plugins-plotweaver/blob/main/CHANGELOG.md).
 
 ## License
 
