@@ -18,15 +18,19 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3 :: Only",
 ]
 dependencies = ["livekit-agents[codecs]>=1.9.2", "aiohttp>=3.10", "typing-extensions>=4.5"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6", "mypy>=1.11"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6", "mypy>=1.11,<2", "python-dotenv>=1.0"]
 
 [project.urls]
 Documentation = "https://app.plotweaver.app/docs"
+Changelog = "https://github.com/sholajegede/livekit-plugins-plotweaver/blob/main/CHANGELOG.md"
 Source = "https://github.com/sholajegede/livekit-plugins-plotweaver"
 
 [tool.hatch.version]
@@ -42,6 +46,12 @@ include = ["/livekit", "/README.md", "/LICENSE"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+
+[tool.mypy]
+packages = ["livekit.plugins.plotweaver"]
+explicit_package_bases = true
+namespace_packages = true
+warn_unused_ignores = true
 
 [tool.ruff]
 line-length = 100
