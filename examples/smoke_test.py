@@ -4,9 +4,11 @@ Needs only PLOTWEAVER_API_KEY. Run: python examples/smoke_test.py
 """
 
 import asyncio
+import ssl
 import wave
 
 import aiohttp
+import certifi
 from dotenv import load_dotenv
 
 from livekit import rtc
@@ -17,7 +19,9 @@ TEXT = "Ẹ kú àárọ̀. Owó tí ẹ san jẹ́ ẹgbẹ̀rún méjì náír
 
 async def main() -> None:
     load_dotenv()
-    async with aiohttp.ClientSession() as session:
+    # certifi's CA bundle, as LiveKit's own HTTP session uses; python.org builds on macOS ship none.
+    connector = aiohttp.TCPConnector(ssl=ssl.create_default_context(cafile=certifi.where()))
+    async with aiohttp.ClientSession(connector=connector) as session:
         tts = plotweaver.TTS(language="yo", voice="aderonke", http_session=session)
         frames = [event.frame async for event in tts.synthesize(TEXT)]
         audio = rtc.combine_audio_frames(frames)
