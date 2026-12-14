@@ -1,8 +1,13 @@
 # livekit-plugins-plotweaver
 
+[![PyPI](https://img.shields.io/pypi/v/livekit-plugins-plotweaver)](https://pypi.org/project/livekit-plugins-plotweaver/)
+[![Python](https://img.shields.io/pypi/pyversions/livekit-plugins-plotweaver)](https://pypi.org/project/livekit-plugins-plotweaver/)
+[![CI](https://github.com/sholajegede/livekit-plugins-plotweaver/actions/workflows/ci.yml/badge.svg)](https://github.com/sholajegede/livekit-plugins-plotweaver/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+
 [Plotweaver](https://www.plotweaver.app) speech-to-text and text-to-speech for [LiveKit Agents](https://docs.livekit.io/agents/).
 
-With it, a LiveKit voice agent can hear and speak Yoruba, Hausa, Igbo, Nigerian Pidgin and Nigerian English, including speech that switches between them mid-sentence, and speak 86 African languages in total. It runs on Plotweaver's STORM models: STORM ASR 2.0 for listening and STORM v1.5 / Gust for speaking.
+With it, a LiveKit voice agent can hear and speak Yoruba, Hausa, Igbo, Nigerian Pidgin and Nigerian English, including speech that switches between them mid-sentence, and speak 86 languages in total. It runs on Plotweaver's STORM models: STORM ASR 2.0 for listening and STORM v1.5 / Gust for speaking.
 
 Most speech models treat African languages and code-switching as edge cases. A caller in Lagos who says "Ẹ kú àárọ̀, I want to check my balance" gets a broken transcript, and the agent answers with an English voice reading Yoruba badly. Plotweaver is built for that caller. This plugin puts it behind LiveKit's standard `STT` and `TTS` interfaces, so you switch to it by changing two lines.
 
@@ -28,6 +33,8 @@ flowchart LR
 ```bash
 pip install livekit-plugins-plotweaver
 ```
+
+Or with [uv](https://docs.astral.sh/uv/): `uv add livekit-plugins-plotweaver`. Needs Python 3.10 or later and `livekit-agents` 1.9.2 or later.
 
 Create an API key in the [Plotweaver app](https://app.plotweaver.app) under API keys and set it:
 
@@ -77,7 +84,7 @@ Batch transcription (`stt.recognize(frames)`) also works, and covers 20 more Afr
 | --- | --- | --- |
 | `language` | `"yo"` | Code or name: `"yo"`, `"ha"`, `"ig"`, `"pcm"`, `"en"`, `"sw"`, `"Hausa"`… |
 | `voice` | language default | A voice id (`"aderonke"`), its name (`"Adérónkẹ́"`) or a cloned voice id. Every built-in Nigerian voice speaks all five Nigerian languages. |
-| `model` | auto | Pin `"storm-v1"`, `"storm-gust"` or `"storm-v3"`. |
+| `model` | auto | Pin `"storm-v1"`, `"storm-gust"`, `"storm-v3"` or `"storm-ensemble"`. See Plotweaver's [model list](https://app.plotweaver.app/docs#services-at-a-glance). |
 | `mode` | Plotweaver's default | `"speed"` for the lowest latency, `"quality"` for the most natural voice. Nigerian languages only. |
 | `normalize` | `True` | Reads currency, numbers, units and dates as words (`₦5.75 million` becomes "five point seven five million naira"). |
 | `fast` | `False` | Skip quality retries on whole-file languages for lower latency. |
@@ -98,9 +105,10 @@ Default voices: `aderonke` (Yoruba), `maryam` (Hausa), `chinwe` (Igbo), `ufuoma`
 pip install -e ".[dev]"
 pytest
 ruff check .
+mypy
 ```
 
-The tests run against a local fake of the Plotweaver API, so they need no key.
+The tests run against a local fake of the Plotweaver API, so they need no key. CI runs the same checks on Python 3.10 to 3.13. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
