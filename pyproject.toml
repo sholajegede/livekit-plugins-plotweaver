@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "livekit-plugins-plotweaver"
+dynamic = ["version"]
+description = "Plotweaver speech-to-text and text-to-speech for LiveKit Agents, for Yoruba, Hausa, Igbo, Nigerian Pidgin, Nigerian English and more African languages"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10.0"
+authors = [{ name = "Shola Jegede" }]
+keywords = ["livekit", "voice", "agents", "speech", "tts", "stt", "african-languages", "yoruba", "hausa", "igbo", "pidgin", "plotweaver"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = ["livekit-agents[codecs]>=1.9.2", "aiohttp>=3.10", "typing-extensions>=4.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6", "mypy>=1.11"]
+
+[project.urls]
+Documentation = "https://app.plotweaver.app/docs"
+Source = "https://github.com/sholajegede/livekit-plugins-plotweaver"
+
+[tool.hatch.version]
+path = "livekit/plugins/plotweaver/version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["livekit"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/livekit", "/README.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["livekit"]
+
