@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- README: the architecture diagram is now an image, so it shows on PyPI as well as GitHub, and links point to GitHub so they work from PyPI.
+- The smoke test verifies TLS with certifi, so it runs on python.org builds of Python on macOS.
+
 ## 0.1.0
 
 First release.
